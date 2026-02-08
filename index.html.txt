@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffe6ea;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+h1 {
+    color: #d6336c;
+    text-align: center;
+}
+
+.buttons {
+    position: relative;
+    margin-top: 30px;
+    height: 80px;
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    position: absolute;
+}
+
+#yes {
+    background-color: #4CAF50;
+    color: white;
+    left: 0;
+}
+
+#no {
+    background-color: #f44336;
+    color: white;
+    left: 120px;
+}
+
+.message {
+    margin-top: 40px;
+    font-size: 22px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Shresth, will you be my Valentine? 💖</h1>
+
+<div class="buttons">
+    <button id="yes">Yes 💚</button>
+    <button id="no">No 💔</button>
+</div>
+
+<div class="message" id="message"></div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const msg = document.getElementById("message");
+
+noBtn.addEventListener("mouseenter", () => {
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 150);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    msg.innerHTML = "pretty please 👉🏻👈🏻";
+});
+
+yesBtn.addEventListener("click", () => {
+    msg.innerHTML = "awww alaboooo babyyy 😘💋💖";
+    noBtn.style.display = "none";
+    yesBtn.style.transform = "scale(1.3)";
+});
+</script>
+
+</body>
+</html>
